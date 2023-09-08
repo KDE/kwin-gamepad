@@ -1,21 +1,28 @@
-kcoreaddons_add_plugin(gamepadinput INSTALL_NAMESPACE "kwin/plugins")
-target_sources(gamepadinput PRIVATE
+add_library(kwin_gamepadinput)
+target_sources(kwin_gamepadinput PRIVATE
     main.cpp
     gamepadinput.cpp
     inputfd_v1_interface.cpp
     evdevdevice.cpp
     filedescriptor.cpp
 )
-ecm_add_qtwayland_server_protocol(gamepadinput
+ecm_add_qtwayland_server_protocol(kwin_gamepadinput
     PROTOCOL inputfd-v1.xml
     BASENAME inputfd-v1
 )
 
-ecm_qt_declare_logging_category(gamepadinput
+ecm_qt_declare_logging_category(kwin_gamepadinput
     HEADER kwingamepadinput_logging.h
     IDENTIFIER KWIN_GAMEPAD
     CATEGORY_NAME kwin_gamepadinput
     DEFAULT_SEVERITY Warning
 )
 
-target_link_libraries(gamepadinput KWin::kwin KF5::Solid PkgConfig::Evdev)
+target_link_libraries(kwin_gamepadinput KWin::kwin KF${QT_MAJOR_VERSION}::Solid PkgConfig::Evdev)
+install(
+    TARGETS
+        kwin_gamepadinput
+
+    DESTINATION
+        ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins/
+)
