@@ -11,7 +11,6 @@
 #include <Solid/DeviceNotifier>
 #include <Solid/GenericInterface>
 
-#include <kwineffects.h>
 #include <kwingamepadinput_logging.h>
 
 namespace KWin
