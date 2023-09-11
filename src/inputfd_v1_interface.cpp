@@ -25,12 +25,12 @@ static void revoke(int fd)
 
 InputFdManagerV1Interface::InputFdManagerV1Interface(KWaylandServer::Display *display, QObject *parent)
     : QObject(parent)
-    , wp_inputfd_manager_v1(*display, s_version)
+    , mbition_inputfd_manager_v1(*display, s_version)
     , m_display(display)
 {
 }
 
-void InputFdManagerV1Interface::wp_inputfd_manager_v1_get_seat_evdev(Resource *resource, uint32_t gaming_seat, wl_resource *seat_resource)
+void InputFdManagerV1Interface::mbition_inputfd_manager_v1_get_seat_evdev(Resource *resource, uint32_t gaming_seat, wl_resource *seat_resource)
 {
     SeatInterface *seat = SeatInterface::get(seat_resource);
     Q_ASSERT(seat);
@@ -40,7 +40,7 @@ void InputFdManagerV1Interface::wp_inputfd_manager_v1_get_seat_evdev(Resource *r
 
 InputFdSeatEvdevV1Interface::InputFdSeatEvdevV1Interface(KWaylandServer::Display *display, QObject *parent)
     : QObject(parent)
-    , wp_inputfd_seat_evdev_v1(*display, s_version)
+    , mbition_inputfd_seat_evdev_v1(*display, s_version)
 {
 }
 
@@ -57,14 +57,14 @@ InputFdSeatEvdevV1Interface *InputFdManagerV1Interface::get(SeatInterface *seat)
     return gamingSeat;
 }
 
-void InputFdSeatEvdevV1Interface::wp_inputfd_seat_evdev_v1_bind_resource(Resource *resource)
+void InputFdSeatEvdevV1Interface::mbition_inputfd_seat_evdev_v1_bind_resource(Resource *resource)
 {
     for (auto tablet : std::as_const(m_devices)) {
         sendGamepadAdded(resource, tablet);
     }
 }
 
-void InputFdSeatEvdevV1Interface::wp_inputfd_seat_evdev_v1_destroy(Resource *resource)
+void InputFdSeatEvdevV1Interface::mbition_inputfd_seat_evdev_v1_destroy(Resource *resource)
 {
     wl_resource_destroy(resource->handle);
     if (resourceMap().isEmpty()) {
@@ -96,7 +96,7 @@ void InputFdSeatEvdevV1Interface::removeGamepad(InputFdDeviceEvdevV1Interface *g
 void InputFdSeatEvdevV1Interface::sendGamepadAdded(Resource *resource, InputFdDeviceEvdevV1Interface *gamepad)
 {
     wl_resource *gamepadResource = gamepad->add(resource->client(), resource->version())->handle;
-    wp_inputfd_seat_evdev_v1_send_device_added(resource->handle, gamepadResource);
+    mbition_inputfd_seat_evdev_v1_send_device_added(resource->handle, gamepadResource);
     gamepad->sendSetupData(gamepadResource);
 }
 
@@ -108,7 +108,7 @@ void InputFdSeatEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
 }
 
 InputFdDeviceEvdevV1Interface::InputFdDeviceEvdevV1Interface(KWaylandServer::Display *display, const QString &path, const QString &name, uint32_t vendor_id, uint32_t product_id, const QString &udi)
-    : wp_inputfd_device_evdev_v1()
+    : mbition_inputfd_device_evdev_v1()
     , m_path(path)
     , m_name(name)
     , m_vendor_id(vendor_id)
@@ -152,7 +152,7 @@ void InputFdDeviceEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
     }
 }
 
-void InputFdDeviceEvdevV1Interface::wp_inputfd_device_evdev_v1_bind_resource(Resource *resource)
+void InputFdDeviceEvdevV1Interface::mbition_inputfd_device_evdev_v1_bind_resource(Resource *resource)
 {
     sendSetupData(resource->handle);
 }

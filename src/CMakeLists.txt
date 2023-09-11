@@ -7,7 +7,7 @@ target_sources(kwin_gamepadinput PRIVATE
     filedescriptor.cpp
 )
 ecm_add_qtwayland_server_protocol(kwin_gamepadinput
-    PROTOCOL inputfd-v1.xml
+    PROTOCOL ${MBITION_WAYLAND_PROTOCOLS_DIR}/mbition-inputfd-v1.xml
     BASENAME inputfd-v1
 )
 
