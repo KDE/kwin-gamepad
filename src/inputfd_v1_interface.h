@@ -21,15 +21,15 @@ class SurfaceInterface;
 
 namespace KWin
 {
-class InputFdDeviceEvdevV1Interface : public QObject, public QtWaylandServer::wp_inputfd_device_evdev_v1
+class InputFdDeviceEvdevV1Interface : public QObject, public QtWaylandServer::mbition_inputfd_device_evdev_v1
 {
     Q_OBJECT
 public:
     InputFdDeviceEvdevV1Interface(KWaylandServer::Display *display, const QString &path, const QString &name, uint32_t vendor_id, uint32_t product_id, const QString &udi);
     ~InputFdDeviceEvdevV1Interface() override;
 
-    void wp_inputfd_device_evdev_v1_bind_resource(Resource *resource) override;
-    void wp_inputfd_device_evdev_v1_destroy(Resource *resource) override
+    void mbition_inputfd_device_evdev_v1_bind_resource(Resource *resource) override;
+    void mbition_inputfd_device_evdev_v1_destroy(Resource *resource) override
     {
         wl_resource_destroy(resource->handle);
         if (resourceMap().isEmpty()) {
@@ -57,7 +57,7 @@ private:
     const QString m_udi;
 };
 
-class InputFdSeatEvdevV1Interface : public QObject, public QtWaylandServer::wp_inputfd_seat_evdev_v1
+class InputFdSeatEvdevV1Interface : public QObject, public QtWaylandServer::mbition_inputfd_seat_evdev_v1
 {
 public:
     InputFdSeatEvdevV1Interface(KWaylandServer::Display *display, QObject *parent);
@@ -68,20 +68,20 @@ public:
     void setFocusedSurface(KWaylandServer::SurfaceInterface *surface);
 
 private:
-    void wp_inputfd_seat_evdev_v1_bind_resource(Resource *resource) override;
-    void wp_inputfd_seat_evdev_v1_destroy(Resource *resource) override;
+    void mbition_inputfd_seat_evdev_v1_bind_resource(Resource *resource) override;
+    void mbition_inputfd_seat_evdev_v1_destroy(Resource *resource) override;
 
     void sendGamepadAdded(Resource *resource, InputFdDeviceEvdevV1Interface *gamepad);
     QList<InputFdDeviceEvdevV1Interface *> m_devices;
 };
 
-class InputFdManagerV1Interface : public QObject, public QtWaylandServer::wp_inputfd_manager_v1
+class InputFdManagerV1Interface : public QObject, public QtWaylandServer::mbition_inputfd_manager_v1
 {
 public:
     InputFdManagerV1Interface(KWaylandServer::Display *display, QObject *parent);
 
-    void wp_inputfd_manager_v1_get_seat_evdev(Resource *resource, uint32_t inputfd_seat, struct ::wl_resource *seat) override;
-    void wp_inputfd_manager_v1_destroy(Resource *resource) override
+    void mbition_inputfd_manager_v1_get_seat_evdev(Resource *resource, uint32_t inputfd_seat, struct ::wl_resource *seat) override;
+    void mbition_inputfd_manager_v1_destroy(Resource *resource) override
     {
         wl_resource_destroy(resource->handle);
     }
