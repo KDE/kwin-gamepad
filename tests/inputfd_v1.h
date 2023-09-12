@@ -7,7 +7,7 @@
 #pragma once
 
 #include "evdevdevice.h"
-#include "qwayland-mbition-inputfd.h"
+#include "qwayland-inputfd-v1.h"
 #include <QObject>
 #include <qguiapplication_platform.h>
 
