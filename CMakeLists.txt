@@ -21,6 +21,7 @@ find_package(Qt${QT_MAJOR_VERSION} ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Core
     Gui
     Widgets
+    WaylandClient
 )
 
 find_package(XCB REQUIRED)
@@ -58,5 +59,6 @@ pkg_check_modules(Evdev REQUIRED IMPORTED_TARGET libevdev)
 add_feature_info(Evdev Evdev_FOUND "Adds support for controllers")
 
 add_subdirectory(src)
+add_subdirectory(tests)
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)

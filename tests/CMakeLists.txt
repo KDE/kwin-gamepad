@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2022 Aleix Pol i Gonzalez <aleix.pol_gonzalez@mercedes-benz.com>
+# SPDX-License-Identifier: MIT
+
+add_executable(inputfd-inspect evdevdevice.cpp inputfdinspect.cpp inputfd_v1.cpp)
+ecm_add_qtwayland_client_protocol(inputfd-inspect
+    PROTOCOL ${MBITION_WAYLAND_PROTOCOLS_DIR}/mbition-inputfd-v1.xml
+    BASENAME inputfd-v1
+)
+target_link_libraries(inputfd-inspect PRIVATE Qt::Gui Qt::WaylandClient PkgConfig::Evdev)
+install(TARGETS inputfd-inspect DESTINATION ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
