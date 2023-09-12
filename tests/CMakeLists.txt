@@ -6,5 +6,9 @@ ecm_add_qtwayland_client_protocol(inputfd-inspect
     PROTOCOL ${MBITION_WAYLAND_PROTOCOLS_DIR}/mbition-inputfd-v1.xml
     BASENAME inputfd-v1
 )
+
+if (QT_MAJOR_VERSION STREQUAL 5)
+    target_link_libraries(inputfd-inspect PRIVATE Qt::GuiPrivate Wayland::Client)
+endif()
 target_link_libraries(inputfd-inspect PRIVATE Qt::Gui Qt::WaylandClient PkgConfig::Evdev)
 install(TARGETS inputfd-inspect DESTINATION ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

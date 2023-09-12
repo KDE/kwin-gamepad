@@ -9,7 +9,7 @@
 #include "evdevdevice.h"
 #include "qwayland-inputfd-v1.h"
 #include <QObject>
-#include <qguiapplication_platform.h>
+#include <QDebug>
 
 class InputFdDeviceV1 : public QObject, public QtWayland::mbition_inputfd_device_evdev_v1
 {
