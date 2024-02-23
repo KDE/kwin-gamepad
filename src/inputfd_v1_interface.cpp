@@ -7,10 +7,17 @@
 #include "inputfd_v1_interface.h"
 #include <QFile>
 #include <fcntl.h>
+
+#if QT_VERSION > QT_VERSION_CHECK(6, 0, 0)
+#include <wayland/seat.h>
+#include <wayland/surface.h>
+#include <wayland/clientconnection.h>
+#else
 #include <wayland/seat_interface.h>
 #include <wayland/surface_interface.h>
 
 using namespace KWaylandServer;
+#endif
 
 namespace KWin
 {

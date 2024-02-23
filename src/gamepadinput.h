@@ -10,7 +10,8 @@
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <kwineffects.h>
 #else
-#include <libkwineffects/kwineffects.h>
+#include <effect/effect.h>
+#include <effect/effecthandler.h>
 #endif
 
 namespace KWin

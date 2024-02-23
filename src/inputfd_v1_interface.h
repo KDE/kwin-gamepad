@@ -13,11 +13,21 @@
 #include <wayland/display.h>
 #include "filedescriptor.h"
 
+
+#if QT_VERSION > QT_VERSION_CHECK(6, 0, 0)
+namespace KWaylandServer = KWin;
+namespace KWin
+{
+class SeatInterface;
+class SurfaceInterface;
+}
+#else
 namespace KWaylandServer
 {
 class SeatInterface;
 class SurfaceInterface;
 }
+#endif
 
 namespace KWin
 {
