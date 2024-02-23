@@ -24,8 +24,6 @@ find_package(Qt${QT_MAJOR_VERSION} ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     WaylandClient
 )
 
-find_package(XCB REQUIRED)
-
 find_package(QtWaylandScanner REQUIRED)
 set_package_properties(QtWaylandScanner PROPERTIES
     TYPE REQUIRED
