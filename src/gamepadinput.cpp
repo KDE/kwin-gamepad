@@ -23,12 +23,12 @@ GamePadInput::GamePadInput()
         if (!device.is<Solid::Block>()) {
             return;
         }
-        qCInfo(KWIN_GAMEPAD) << "Trying device on evdev:" << device.product() << device.as<Solid::Block>()->device();
         auto inputDevice = device.as<Solid::Block>();
         auto generic = device.as<Solid::GenericInterface>();
         if (generic && !generic->property("ID_INPUT_JOYSTICK").toBool()) {
             return;
         }
+        qCInfo(KWIN_GAMEPAD) << "Found gamepad:" << device.product() << device.as<Solid::Block>()->device();
         InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(effects->waylandDisplay(), inputDevice->device(), generic->property("ID_MODEL").toString(), generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
 
         auto seats = effects->waylandDisplay()->seats();
