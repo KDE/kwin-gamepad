@@ -10,5 +10,5 @@ ecm_add_qtwayland_client_protocol(inputfd-inspect
 if (QT_MAJOR_VERSION STREQUAL 5)
     target_link_libraries(inputfd-inspect PRIVATE Qt::GuiPrivate Wayland::Client)
 endif()
-target_link_libraries(inputfd-inspect PRIVATE Qt::Gui Qt::WaylandClient PkgConfig::Evdev)
+target_link_libraries(inputfd-inspect PRIVATE Qt::Gui Qt::WaylandClient Qt::Quick PkgConfig::Evdev)
 install(TARGETS inputfd-inspect DESTINATION ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
