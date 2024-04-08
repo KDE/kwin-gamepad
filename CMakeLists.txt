@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(kwin-arhud VERSION 0.1)
+project(kwin-gamepad VERSION 0.1)
 
 set(QT_MIN_VERSION "5.15.2")
 set(KF5_MIN_VERSION "5.94")
@@ -23,6 +23,10 @@ find_package(Qt${QT_MAJOR_VERSION} ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Widgets
     WaylandClient
 )
+
+if (QT_MAJOR_VERSION STREQUAL 5)
+    find_package(XCB REQUIRED)
+endif()
 
 find_package(QtWaylandScanner REQUIRED)
 set_package_properties(QtWaylandScanner PROPERTIES
