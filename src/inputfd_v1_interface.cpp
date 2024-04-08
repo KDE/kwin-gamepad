@@ -155,6 +155,9 @@ void InputFdDeviceEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
     if (auto resource = surfaceResource(surface); resource) {
         int oldFd = m_fd.take();
         m_fd = FileDescriptor(::open(QFile::encodeName(m_path), O_RDONLY));
+        if (!m_fd.isValid()) {
+            qCDebug(KWIN_GAMEPAD) << "failed to open" << m_path << strerror(errno);
+        }
         send_focus_in(resource, m_display->nextSerial(), m_fd.get(), m_focused->resource());
         revoke(oldFd);
     }
