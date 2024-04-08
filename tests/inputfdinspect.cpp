@@ -6,7 +6,7 @@
 
 #include "inputfd_v1.h"
 #include <QGuiApplication>
-#include <QRasterWindow>
+#include <QQmlApplicationEngine>
 #include <QWaylandClientExtensionTemplate>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <qpa/qplatformnativeinterface.h>
@@ -29,6 +29,10 @@ public:
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
+    app.setDesktopFileName("enabler-2");
+
+    auto e = new QQmlApplicationEngine(&app);
+    e->loadData("import QtQuick 2.0\nimport QtQuick.Window 2.0\n\nWindow {\nvisible: true; width: 400; height: 400; color: 'blue' }");
 
     auto input = new InputFdV1Extension;
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -44,9 +48,6 @@ int main(int argc, char **argv)
 #endif
 
     input->seat(wlSeat);
-    QWindow *w = new QRasterWindow();
-    w->setBaseSize({100, 100});
-    w->show();
 
     return app.exec();
 }
