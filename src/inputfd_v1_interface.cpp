@@ -60,6 +60,7 @@ InputFdSeatEvdevV1Interface *InputFdManagerV1Interface::get(SeatInterface *seat)
         connect(seat, &SeatInterface::focusedKeyboardSurfaceAboutToChange, this, [gamingSeat](auto surface) {
             gamingSeat->setFocusedSurface(surface);
         });
+        gamingSeat->setFocusedSurface(seat->focusedKeyboardSurface());
     }
     return gamingSeat;
 }
@@ -94,8 +95,8 @@ void InputFdSeatEvdevV1Interface::removeGamepad(InputFdDeviceEvdevV1Interface *g
     const int c = m_devices.removeAll(gamepad);
     Q_ASSERT(c == 1);
 
+    gamepad->setFocusedSurface(nullptr);
     for (auto *resource : gamepad->resourceMap()) {
-        gamepad->setFocusedSurface(nullptr);
         gamepad->send_removed(resource->handle);
     }
 }
@@ -145,6 +146,9 @@ wl_resource *InputFdDeviceEvdevV1Interface::surfaceResource(SurfaceInterface *su
 
 void InputFdDeviceEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
 {
+    if (surface == m_focused) {
+        return;
+    }
     if (auto resource = surfaceResource(m_focused); resource) {
         send_focus_out(resource);
         revoke(m_fd.take());
