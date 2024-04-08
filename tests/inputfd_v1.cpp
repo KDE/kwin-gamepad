@@ -9,7 +9,12 @@
 
 InputFdSeatV1 *InputFdManagerV1::seat(wl_seat *seat)
 {
-    return new InputFdSeatV1(get_seat_evdev(seat));
+    auto seatEvdev = get_seat_evdev(seat);
+    if (!seatEvdev) {
+        qWarning() << "could not find a seat for" << seat;
+        return nullptr;
+    }
+    return new InputFdSeatV1(seatEvdev);
 }
 
 void InputFdDeviceV1::mbition_inputfd_device_evdev_v1_focus_in(uint32_t serial, int32_t fd, wl_surface *surface)

@@ -67,8 +67,8 @@ InputFdSeatEvdevV1Interface *InputFdManagerV1Interface::get(SeatInterface *seat)
 
 void InputFdSeatEvdevV1Interface::mbition_inputfd_seat_evdev_v1_bind_resource(Resource *resource)
 {
-    for (auto tablet : std::as_const(m_devices)) {
-        sendGamepadAdded(resource, tablet);
+    for (auto device : std::as_const(m_devices)) {
+        sendGamepadAdded(resource, device);
     }
 }
 
@@ -104,7 +104,7 @@ void InputFdSeatEvdevV1Interface::removeGamepad(InputFdDeviceEvdevV1Interface *g
 void InputFdSeatEvdevV1Interface::sendGamepadAdded(Resource *resource, InputFdDeviceEvdevV1Interface *gamepad)
 {
     wl_resource *gamepadResource = gamepad->add(resource->client(), resource->version())->handle;
-    mbition_inputfd_seat_evdev_v1_send_device_added(resource->handle, gamepadResource);
+    send_device_added(resource->handle, gamepadResource);
     gamepad->sendSetupData(gamepadResource);
 }
 
@@ -124,9 +124,6 @@ InputFdDeviceEvdevV1Interface::InputFdDeviceEvdevV1Interface(KWaylandServer::Dis
     , m_display(display)
     , m_udi(udi)
 {
-    for (Resource *resource : resourceMap()) {
-        sendSetupData(resource->handle);
-    }
 }
 
 InputFdDeviceEvdevV1Interface::~InputFdDeviceEvdevV1Interface()
@@ -170,7 +167,9 @@ void InputFdDeviceEvdevV1Interface::mbition_inputfd_device_evdev_v1_bind_resourc
 
 void InputFdDeviceEvdevV1Interface::sendSetupData(wl_resource *handle)
 {
-    send_usb_id(handle, m_vendor_id, m_product_id);
+    if (m_vendor_id != 0 || m_product_id != 0) {
+        send_usb_id(handle, m_vendor_id, m_product_id);
+    }
     send_name(handle, m_name);
     send_done(handle);
 }
