@@ -42,11 +42,7 @@ public:
         deleteLater();
     }
     void mbition_inputfd_device_evdev_v1_focus_in(uint32_t serial, int32_t fd, struct ::wl_surface *surface) override;
-    void mbition_inputfd_device_evdev_v1_focus_out() override
-    {
-        qDebug() << "focus out" << m_name;
-        m_dev.reset();
-    }
+    void mbition_inputfd_device_evdev_v1_focus_out() override;
 
 private:
     QString m_name;

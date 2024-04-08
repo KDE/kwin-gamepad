@@ -31,7 +31,6 @@ void EvdevDevice::deviceRemoved(const QString &udi)
 {
     if (m_udi == udi) {
         Q_EMIT remove();
-        deleteLater();
     }
 }
 
@@ -46,7 +45,6 @@ void EvdevDevice::readNow()
         qWarning() << "Error while reading" << strerror(errno);
         if (errno == 19) {
             Q_EMIT remove();
-            deleteLater();
         }
     } else {
         processEvent(ev);
