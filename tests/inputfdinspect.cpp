@@ -7,24 +7,9 @@
 #include "inputfd_v1.h"
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QWaylandClientExtensionTemplate>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <qpa/qplatformnativeinterface.h>
 #endif
-
-class InputFdV1Extension : public QWaylandClientExtensionTemplate<InputFdV1Extension>, public InputFdManagerV1
-{
-public:
-    InputFdV1Extension()
-        : QWaylandClientExtensionTemplate<InputFdV1Extension>(1)
-    {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        QMetaObject::invokeMethod(this, "addRegistryListener");
-#else
-        initialize();
-#endif
-    }
-};
 
 int main(int argc, char **argv)
 {
@@ -34,7 +19,7 @@ int main(int argc, char **argv)
     auto e = new QQmlApplicationEngine(&app);
     e->loadData("import QtQuick 2.0\nimport QtQuick.Window 2.0\n\nWindow {\nvisible: true; width: 400; height: 400; color: 'blue' }");
 
-    auto input = new InputFdV1Extension;
+    InputFdManagerV1 input;
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     QPlatformNativeInterface *native = qGuiApp->platformNativeInterface();
     auto wlSeat = static_cast<wl_seat *>(native->nativeResourceForIntegration("wl_seat"));
@@ -47,7 +32,7 @@ int main(int argc, char **argv)
     auto wlSeat = nativeInterface->seat();
 #endif
 
-    input->seat(wlSeat);
+    input.seat(wlSeat);
 
     return app.exec();
 }

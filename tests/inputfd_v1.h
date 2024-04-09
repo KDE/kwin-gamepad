@@ -10,17 +10,20 @@
 #include "qwayland-inputfd-v1.h"
 #include <QObject>
 #include <QDebug>
+#include <QWaylandClientExtensionTemplate>
 
 class InputFdDeviceV1 : public QObject, public QtWayland::mbition_inputfd_device_evdev_v1
 {
 public:
-    InputFdDeviceV1(struct ::mbition_inputfd_device_evdev_v1 *id)
-        : QtWayland::mbition_inputfd_device_evdev_v1(id)
+    InputFdDeviceV1(struct ::mbition_inputfd_device_evdev_v1 *id, QObject *parent)
+        : QObject(parent)
+        , QtWayland::mbition_inputfd_device_evdev_v1(id)
     {
     }
 
     ~InputFdDeviceV1()
     {
+        qDebug() << "closing";
         destroy();
     }
     void mbition_inputfd_device_evdev_v1_name(const QString &name) override
@@ -38,8 +41,8 @@ public:
     }
     void mbition_inputfd_device_evdev_v1_removed() override
     {
-        qDebug() << "removed" << m_name;
         deleteLater();
+        qDebug() << "device removed" << m_name;
     }
     void mbition_inputfd_device_evdev_v1_focus_in(uint32_t serial, int32_t fd, struct ::wl_surface *surface) override;
     void mbition_inputfd_device_evdev_v1_focus_out() override;
@@ -50,23 +53,38 @@ private:
     std::unique_ptr<KWin::EvdevDevice> m_dev;
 };
 
-class InputFdSeatV1 : public QtWayland::mbition_inputfd_seat_evdev_v1
+class InputFdSeatV1 : public QObject, public QtWayland::mbition_inputfd_seat_evdev_v1
 {
 public:
-    InputFdSeatV1(struct ::mbition_inputfd_seat_evdev_v1 *seat)
-        : QtWayland::mbition_inputfd_seat_evdev_v1(seat)
+    InputFdSeatV1(struct ::mbition_inputfd_seat_evdev_v1 *seat, QObject *parent)
+        : QObject(parent)
+        , QtWayland::mbition_inputfd_seat_evdev_v1(seat)
     {
+    }
+    ~InputFdSeatV1 () {
+        destroy();
+        qDebug() << "Seat destroyed";
     }
 
     void mbition_inputfd_seat_evdev_v1_device_added(struct ::mbition_inputfd_device_evdev_v1 *id) override
     {
         qDebug() << "device added";
-        new InputFdDeviceV1(id);
+        new InputFdDeviceV1(id, this);
     }
 };
 
-class InputFdManagerV1 : public QtWayland::mbition_inputfd_manager_v1
+class InputFdManagerV1 : public QWaylandClientExtensionTemplate<InputFdManagerV1>, public QtWayland::mbition_inputfd_manager_v1
 {
 public:
+    ~InputFdManagerV1() { qDebug() << "Manager destroyed"; }
+    InputFdManagerV1()
+        : QWaylandClientExtensionTemplate<InputFdManagerV1>(1)
+    {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        QMetaObject::invokeMethod(this, "addRegistryListener");
+#else
+        initialize();
+#endif
+    }
     InputFdSeatV1 *seat(wl_seat *seat);
 };
