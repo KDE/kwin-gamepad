@@ -25,11 +25,28 @@ GamePadInput::GamePadInput()
         }
         auto inputDevice = device.as<Solid::Block>();
         auto generic = device.as<Solid::GenericInterface>();
-        if (generic && !generic->property("ID_INPUT_JOYSTICK").toBool()) {
+        if (!generic) {
+            qCDebug(KWIN_GAMEPAD) << "Device without generic interfaces" << inputDevice->device();
             return;
         }
-        qCInfo(KWIN_GAMEPAD) << "Found gamepad:" << device.product() << device.as<Solid::Block>()->device();
-        InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(effects->waylandDisplay(), inputDevice->device(), generic->property("ID_MODEL").toString(), generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
+        if (!generic->property("ID_INPUT_JOYSTICK").toBool()) {
+            qCDebug(KWIN_GAMEPAD) << "no ID_INPUT_JOYSTICK for" << inputDevice->device() << device.product() << generic->allProperties();
+            return;
+        }
+        if (!qEnvironmentVariableIsSet("XDG_CURRENT_DESKTOP") && !generic->property("CURRENT_TAGS").toString().contains(QLatin1String(":ugamepad:"))) {
+            qCDebug(KWIN_GAMEPAD) << "no :ugamepad: in CURRENT_TAGS for" << inputDevice->device() << device.product() << generic->allProperties();
+            return;
+        }
+        if (inputDevice->device().contains("/js")) {
+            qCDebug(KWIN_GAMEPAD) << "no js0" << inputDevice->device();
+            return;
+        }
+        qCInfo(KWIN_GAMEPAD) << "Found gamepad:" << device.product() << device.as<Solid::Block>()->device() << generic->allProperties();
+        QString name = generic->property("ID_MODEL").toString();
+        if (name.isEmpty()) {
+            name = inputDevice->device();
+        }
+        InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(effects->waylandDisplay(), inputDevice->device(), name, generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
 
         auto seats = effects->waylandDisplay()->seats();
         if (seats.isEmpty()) {
