@@ -7,6 +7,7 @@
 #include "inputfd_v1_interface.h"
 #include <QFile>
 #include <fcntl.h>
+#include <kwingamepadinput_logging.h>
 
 #if QT_VERSION > QT_VERSION_CHECK(6, 0, 0)
 #include <wayland/seat.h>
