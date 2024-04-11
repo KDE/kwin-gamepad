@@ -55,6 +55,7 @@ private:
 
 class InputFdSeatV1 : public QObject, public QtWayland::mbition_inputfd_seat_evdev_v1
 {
+    Q_OBJECT
 public:
     InputFdSeatV1(struct ::mbition_inputfd_seat_evdev_v1 *seat, QObject *parent)
         : QObject(parent)
@@ -69,8 +70,10 @@ public:
     void mbition_inputfd_seat_evdev_v1_device_added(struct ::mbition_inputfd_device_evdev_v1 *id) override
     {
         qDebug() << "device added";
-        new InputFdDeviceV1(id, this);
+        Q_EMIT deviceAdded(new InputFdDeviceV1(id, this));
     }
+    Q_SIGNALS:
+        void deviceAdded(InputFdDeviceV1 *);
 };
 
 class InputFdManagerV1 : public QWaylandClientExtensionTemplate<InputFdManagerV1>, public QtWayland::mbition_inputfd_manager_v1

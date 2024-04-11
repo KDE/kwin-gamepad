@@ -14,7 +14,7 @@
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    app.setDesktopFileName("enabler-2");
+    app.setDesktopFileName("enabler-top");
 
     auto e = new QQmlApplicationEngine(&app);
     e->loadData("import QtQuick 2.0\nimport QtQuick.Window 2.0\n\nWindow {\nvisible: true; width: 400; height: 400; color: 'blue' }");
