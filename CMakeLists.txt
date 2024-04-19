@@ -54,7 +54,9 @@ find_package(KF${QT_MAJOR_VERSION} ${KF5_MIN_VERSION} REQUIRED COMPONENTS
 )
 find_package(epoxy 1.3 REQUIRED)
 find_package(KWin REQUIRED)
-find_package(KWinEffects REQUIRED)
+if (QT_MAJOR_VERSION STREQUAL 5)
+    find_package(KWinEffects REQUIRED)
+endif()
 find_package(MBitionWaylandProtocols REQUIRED)
 
 pkg_check_modules(Evdev REQUIRED IMPORTED_TARGET libevdev)

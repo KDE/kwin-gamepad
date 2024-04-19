@@ -15,7 +15,7 @@ ecm_qt_declare_logging_category(kwin_gamepadinput
     HEADER kwingamepadinput_logging.h
     IDENTIFIER KWIN_GAMEPAD
     CATEGORY_NAME kwin_gamepadinput
-    DEFAULT_SEVERITY Warning
+    DEFAULT_SEVERITY Debug
 )
 
 target_link_libraries(kwin_gamepadinput KWin::kwin KF${QT_MAJOR_VERSION}::Solid PkgConfig::Evdev)
