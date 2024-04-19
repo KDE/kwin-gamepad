@@ -10,6 +10,7 @@
 #include <Solid/Device>
 #include <Solid/DeviceNotifier>
 #include <Solid/GenericInterface>
+#include <Solid/Predicate>
 
 #include <kwingamepadinput_logging.h>
 
@@ -67,7 +68,9 @@ GamePadInput::GamePadInput()
         addDevice(Solid::Device(udi));
     };
     connect(notifier, &Solid::DeviceNotifier::deviceAdded, this, addDeviceUdi);
-    const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::Block);
+    Solid::Predicate p4 = Solid::Predicate(Solid::DeviceInterface::GenericInterface, "ID_INPUT_JOYSTICK", true);
+    const auto devices = Solid::Device::listFromQuery(p4);
+    qDebug() << "found gamepad candidates:" << devices.count();
     for (const Solid::Device &device : devices) {
         addDevice(device);
     }
