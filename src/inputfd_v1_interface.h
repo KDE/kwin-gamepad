@@ -42,9 +42,6 @@ public:
     void mbition_inputfd_device_evdev_v1_destroy(Resource *resource) override
     {
         wl_resource_destroy(resource->handle);
-        if (resourceMap().isEmpty()) {
-            deleteLater();
-        }
     }
     QString udi() const
     {
