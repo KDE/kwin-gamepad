@@ -88,6 +88,9 @@ void InputFdSeatEvdevV1Interface::addGamepad(InputFdDeviceEvdevV1Interface *game
         sendGamepadAdded(r, gamepad);
     }
     m_devices.append(gamepad);
+    if (m_focused) {
+        gamepad->setFocusedSurface(m_focused);
+    }
 }
 
 void InputFdSeatEvdevV1Interface::removeGamepad(InputFdDeviceEvdevV1Interface *gamepad)
@@ -111,6 +114,10 @@ void InputFdSeatEvdevV1Interface::sendGamepadAdded(Resource *resource, InputFdDe
 
 void InputFdSeatEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
 {
+    if (surface == m_focused) {
+        return;
+    }
+    m_focused = surface;
     for (auto device : std::as_const(m_devices)) {
         device->setFocusedSurface(surface);
     }

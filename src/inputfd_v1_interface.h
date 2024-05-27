@@ -80,6 +80,7 @@ private:
 
     void sendGamepadAdded(Resource *resource, InputFdDeviceEvdevV1Interface *gamepad);
     QList<InputFdDeviceEvdevV1Interface *> m_devices;
+    KWaylandServer::SurfaceInterface *m_focused = nullptr;
 };
 
 class InputFdManagerV1Interface : public QObject, public QtWaylandServer::mbition_inputfd_manager_v1
