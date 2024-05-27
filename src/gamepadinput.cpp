@@ -55,7 +55,7 @@ GamePadInput::GamePadInput()
             return;
         }
         auto seat = m_interfaceInputFd->get(seats.constFirst());
-        connect(Solid::DeviceNotifier::instance(), &Solid::DeviceNotifier::deviceRemoved, seat, [seat, gamepad](const QString &uid) {
+        connect(Solid::DeviceNotifier::instance(), &Solid::DeviceNotifier::deviceRemoved, gamepad, [seat, gamepad](const QString &uid) {
             if (uid == gamepad->udi() && !gamepad->property("done").toBool()) {
                 gamepad->setProperty("done", 1);
                 seat->removeGamepad(gamepad);
