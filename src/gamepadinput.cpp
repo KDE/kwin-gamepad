@@ -68,8 +68,7 @@ GamePadInput::GamePadInput()
         addDevice(Solid::Device(udi));
     };
     connect(notifier, &Solid::DeviceNotifier::deviceAdded, this, addDeviceUdi);
-    Solid::Predicate p4 = Solid::Predicate(Solid::DeviceInterface::GenericInterface, "ID_INPUT_JOYSTICK", true);
-    const auto devices = Solid::Device::listFromQuery(p4);
+    const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::GenericInterface);
     qDebug() << "found gamepad candidates:" << devices.count();
     for (const Solid::Device &device : devices) {
         addDevice(device);
