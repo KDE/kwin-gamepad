@@ -4,8 +4,11 @@ target_sources(kwin_gamepadinput PRIVATE
     gamepadinput.cpp
     inputfd_v1_interface.cpp
     evdevdevice.cpp
-    filedescriptor.cpp
 )
+if (QT_MAJOR_VERSION STREQUAL 5)
+    target_sources(kwin_gamepadinput PRIVATE filedescriptor.cpp)
+endif()
+
 ecm_add_qtwayland_server_protocol(kwin_gamepadinput
     PROTOCOL ${MBITION_WAYLAND_PROTOCOLS_DIR}/mbition-inputfd-v1.xml
     BASENAME inputfd-v1
