@@ -11,10 +11,10 @@
 #include "qwayland-server-inputfd-v1.h"
 #include <linux/input.h>
 #include <wayland/display.h>
-#include "filedescriptor.h"
-
 
 #if QT_VERSION > QT_VERSION_CHECK(6, 0, 0)
+#include <utils/filedescriptor.h>
+
 namespace KWaylandServer = KWin;
 namespace KWin
 {
@@ -22,6 +22,8 @@ class SeatInterface;
 class SurfaceInterface;
 }
 #else
+#include "filedescriptor.h"
+
 namespace KWaylandServer
 {
 class SeatInterface;
