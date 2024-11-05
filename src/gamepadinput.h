@@ -10,8 +10,7 @@
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <kwineffects.h>
 #else
-#include <effect/effect.h>
-#include <effect/effecthandler.h>
+#include <plugin.h>
 #endif
 
 namespace KWin
@@ -19,15 +18,12 @@ namespace KWin
 class EvdevController;
 class InputFdManagerV1Interface;
 
-class GamePadInput : public Effect
+class GamePadInput : public Plugin
 {
     Q_OBJECT
 
 public:
     explicit GamePadInput();
-    static bool supported() {
-        return effects->waylandDisplay();
-    }
 
 private:
     InputFdManagerV1Interface *const m_interfaceInputFd;

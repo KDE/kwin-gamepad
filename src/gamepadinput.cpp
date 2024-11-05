@@ -13,12 +13,13 @@
 #include <Solid/Predicate>
 
 #include <kwingamepadinput_logging.h>
+#include <wayland_server.h>
 
 namespace KWin
 {
 
 GamePadInput::GamePadInput()
-    : m_interfaceInputFd(new InputFdManagerV1Interface(effects->waylandDisplay(), this))
+    : m_interfaceInputFd(new InputFdManagerV1Interface(waylandServer()->display(), this))
 {
     const auto addDevice = [this](const Solid::Device &device) {
         if (!device.is<Solid::Block>()) {
@@ -47,9 +48,9 @@ GamePadInput::GamePadInput()
         if (name.isEmpty()) {
             name = inputDevice->device();
         }
-        InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(effects->waylandDisplay(), inputDevice->device(), name, generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
+        InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(waylandServer()->display(), inputDevice->device(), name, generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
 
-        auto seats = effects->waylandDisplay()->seats();
+        auto seats = waylandServer()->display()->seats();
         if (seats.isEmpty()) {
             qCWarning(KWIN_GAMEPAD) << "we need seats!";
             return;
@@ -69,7 +70,7 @@ GamePadInput::GamePadInput()
     };
     connect(notifier, &Solid::DeviceNotifier::deviceAdded, this, addDeviceUdi);
     const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::GenericInterface);
-    qDebug() << "found gamepad candidates:" << devices.count();
+    qCInfo(KWIN_GAMEPAD) << "found gamepad candidates:" << devices.count();
     for (const Solid::Device &device : devices) {
         addDevice(device);
     }
