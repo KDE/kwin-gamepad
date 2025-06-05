@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025 Aleix Pol Gonzalez <aleix.pol_gonzalez@mercedes-benz.com>
+# SPDX-License-Identifier: BSD-3-Clause
+
 add_library(kwin_gamepadinput)
 target_sources(kwin_gamepadinput PRIVATE
     main.cpp
@@ -5,9 +8,6 @@ target_sources(kwin_gamepadinput PRIVATE
     inputfd_v1_interface.cpp
     evdevdevice.cpp
 )
-if (QT_MAJOR_VERSION STREQUAL 5)
-    target_sources(kwin_gamepadinput PRIVATE filedescriptor.cpp)
-endif()
 
 ecm_add_qtwayland_server_protocol(kwin_gamepadinput
     PROTOCOL ${MBITION_WAYLAND_PROTOCOLS_DIR}/mbition-inputfd-v1.xml
