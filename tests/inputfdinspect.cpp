@@ -32,6 +32,10 @@ int main(int argc, char **argv)
     auto wlSeat = nativeInterface->seat();
 #endif
 
+    if (!input.isInitialized()) {
+        qWarning() << "Could not initialise" << input.interface()->name;
+        return 1;
+    }
     input.seat(wlSeat);
 
     return app.exec();

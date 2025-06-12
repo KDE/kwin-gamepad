@@ -9,6 +9,7 @@
 
 InputFdSeatV1 *InputFdManagerV1::seat(wl_seat *seat)
 {
+    Q_ASSERT(isInitialized());
     auto seatEvdev = get_seat_evdev(seat);
     if (!seatEvdev) {
         qWarning() << "could not find a seat for" << seat;
