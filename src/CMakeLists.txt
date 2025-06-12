@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2025 Aleix Pol Gonzalez <aleix.pol_gonzalez@mercedes-benz.com>
 # SPDX-License-Identifier: BSD-3-Clause
 
-add_library(kwin_gamepadinput)
+kcoreaddons_add_plugin(kwin_gamepadinput INSTALL_NAMESPACE "kwin/plugins")
+
 target_sources(kwin_gamepadinput PRIVATE
     main.cpp
     gamepadinput.cpp
@@ -22,10 +23,3 @@ ecm_qt_declare_logging_category(kwin_gamepadinput
 )
 
 target_link_libraries(kwin_gamepadinput KWin::kwin KF${QT_MAJOR_VERSION}::Solid PkgConfig::Evdev)
-install(
-    TARGETS
-        kwin_gamepadinput
-
-    DESTINATION
-        ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins/
-)
