@@ -49,6 +49,14 @@ public:
     {
         return m_udi;
     }
+    void setGamepadName(const QString& name)
+    {
+        m_name = name;
+    }
+    QString getGamepadName() const
+    {
+        return m_name;
+    }
 
 private:
     friend class InputFdSeatEvdevV1Interface;
@@ -57,7 +65,7 @@ private:
     void sendSetupData(wl_resource *handle);
 
     const QString m_path;
-    const QString m_name;
+    QString m_name;
     const uint32_t m_vendor_id;
     const uint32_t m_product_id;
     KWaylandServer::SurfaceInterface *m_focused = nullptr;

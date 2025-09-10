@@ -15,6 +15,9 @@
 #include <kwingamepadinput_logging.h>
 #include <wayland_server.h>
 
+#include <QRegularExpression>
+#include <QRegularExpressionMatch>
+
 namespace KWin
 {
 
@@ -49,6 +52,18 @@ GamePadInput::GamePadInput()
             name = inputDevice->device();
         }
         InputFdDeviceEvdevV1Interface *gamepad = new InputFdDeviceEvdevV1Interface(waylandServer()->display(), inputDevice->device(), name, generic->property("ID_VENDOR_ID").toInt(), generic->property("ID_MODEL_ID").toInt(), device.udi());
+
+        QString devlinks_property = generic->property("DEVLINKS").toString();
+        std::unique_ptr<QRegularExpressionMatch> regex_match = std::make_unique<QRegularExpressionMatch>();
+        QString seat_string = "seat0";
+        QString reg_seatid_expression = R"((?<seat>seat)(?<seat_id>\d+))";
+        if (devlinks_property.contains(QRegularExpression(reg_seatid_expression), regex_match.get())) {
+            qCInfo(KWIN_GAMEPAD) << "extracted seat id from the devlinks property: " << regex_match->captured("seat_id");
+            seat_string = regex_match->captured("seat") + regex_match->captured("seat_id");   
+        } else {
+            qCWarning(KWIN_GAMEPAD) << "regex failed to find a match for a seat: " << devlinks_property << " contains returns: " << devlinks_property.contains(QRegularExpression(reg_seatid_expression), regex_match.get());
+        }
+        gamepad->setGamepadName(seat_string + "_" + gamepad->getGamepadName());
 
         auto seats = waylandServer()->display()->seats();
         if (seats.isEmpty()) {
