@@ -65,12 +65,15 @@ GamePadInput::GamePadInput()
         }
         gamepad->setGamepadName(seat_string + "_" + gamepad->getGamepadName());
 
+
         auto seats = waylandServer()->display()->seats();
+        qCInfo(KWIN_GAMEPAD) << "Total seats: " << seats.size();
         if (seats.isEmpty()) {
             qCWarning(KWIN_GAMEPAD) << "we need seats!";
             return;
         }
         auto seat = m_interfaceInputFd->get(seats.constFirst());
+        seat->setFocusedSurfaceWithSeat(seats.constFirst());
         connect(Solid::DeviceNotifier::instance(), &Solid::DeviceNotifier::deviceRemoved, gamepad, [seat, gamepad](const QString &uid) {
             if (uid == gamepad->udi() && !gamepad->property("done").toBool()) {
                 gamepad->setProperty("done", 1);

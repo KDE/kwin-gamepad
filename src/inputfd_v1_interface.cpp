@@ -58,13 +58,9 @@ InputFdSeatEvdevV1Interface *InputFdManagerV1Interface::get(SeatInterface *seat)
     auto *&gamingSeat = m_seats[seat];
     if (!gamingSeat) {
         gamingSeat = new InputFdSeatEvdevV1Interface(m_display, this);
-        connect(seat, &SeatInterface::focusedKeyboardSurfaceAboutToChange, this, [gamingSeat](auto surface) {
-            gamingSeat->setFocusedSurface(surface);
-        });
         connect(gamingSeat, &QObject::destroyed, this, [this, seat]() {
             m_seats.remove(seat);
         });
-        gamingSeat->setFocusedSurface(seat->focusedKeyboardSurface());
     }
     return gamingSeat;
 }
@@ -88,8 +84,8 @@ void InputFdSeatEvdevV1Interface::addGamepad(InputFdDeviceEvdevV1Interface *game
         sendGamepadAdded(r, gamepad);
     }
     m_devices.append(gamepad);
-    if (m_focused) {
-        gamepad->setFocusedSurface(m_focused);
+    for (auto surface: m_focused_list) {
+        gamepad->setFocusedSurface(surface);
     }
 }
 
@@ -114,13 +110,16 @@ void InputFdSeatEvdevV1Interface::sendGamepadAdded(Resource *resource, InputFdDe
 
 void InputFdSeatEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
 {
-    if (surface == m_focused) {
-        return;
+    if (!m_focused_list.contains(surface)) {
+        m_focused_list.append(surface);
+        for (auto device : std::as_const(m_devices)) {
+            device->setFocusedSurface(surface);
+        }
     }
-    m_focused = surface;
-    for (auto device : std::as_const(m_devices)) {
-        device->setFocusedSurface(surface);
-    }
+}
+
+void InputFdSeatEvdevV1Interface::setFocusedSurfaceWithSeat(KWaylandServer::SeatInterface *gaming_seat) {
+    setFocusedSurface(gaming_seat->focusedKeyboardSurface());
 }
 
 InputFdDeviceEvdevV1Interface::InputFdDeviceEvdevV1Interface(KWaylandServer::Display *display, const QString &path, const QString &name, uint32_t vendor_id, uint32_t product_id, const QString &udi)
@@ -151,22 +150,13 @@ wl_resource *InputFdDeviceEvdevV1Interface::surfaceResource(SurfaceInterface *su
 
 void InputFdDeviceEvdevV1Interface::setFocusedSurface(SurfaceInterface *surface)
 {
-    if (surface == m_focused) {
-        return;
-    }
-    if (auto resource = surfaceResource(m_focused); resource) {
-        send_focus_out(resource);
-        revoke(m_fd.take());
-    }
-
-    m_focused = surface;
     if (auto resource = surfaceResource(surface); resource) {
         int oldFd = m_fd.take();
         m_fd = FileDescriptor(::open(QFile::encodeName(m_path), O_RDONLY));
         if (!m_fd.isValid()) {
             qCDebug(KWIN_GAMEPAD) << "failed to open" << m_path << strerror(errno);
         }
-        send_focus_in(resource, m_display->nextSerial(), m_fd.get(), m_focused->resource());
+        send_focus_in(resource, m_display->nextSerial(), m_fd.get(), surface->resource());
         revoke(oldFd);
     }
 }

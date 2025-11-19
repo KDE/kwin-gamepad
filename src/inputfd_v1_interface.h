@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QHash>
+#include <QVector>
 
 #include "qwayland-server-inputfd-v1.h"
 #include <linux/input.h>
@@ -68,7 +69,6 @@ private:
     QString m_name;
     const uint32_t m_vendor_id;
     const uint32_t m_product_id;
-    KWaylandServer::SurfaceInterface *m_focused = nullptr;
     FileDescriptor m_fd;
     KWaylandServer::Display *const m_display;
     const QString m_udi;
@@ -83,6 +83,7 @@ public:
     void removeGamepad(InputFdDeviceEvdevV1Interface *gamepad);
 
     void setFocusedSurface(KWaylandServer::SurfaceInterface *surface);
+    void setFocusedSurfaceWithSeat(KWaylandServer::SeatInterface *gaming_seat);
 
 private:
     void mbition_inputfd_seat_evdev_v1_bind_resource(Resource *resource) override;
@@ -90,7 +91,7 @@ private:
 
     void sendGamepadAdded(Resource *resource, InputFdDeviceEvdevV1Interface *gamepad);
     QList<InputFdDeviceEvdevV1Interface *> m_devices;
-    KWaylandServer::SurfaceInterface *m_focused = nullptr;
+    QVector<KWaylandServer::SurfaceInterface*> m_focused_list;
 };
 
 class InputFdManagerV1Interface : public QObject, public QtWaylandServer::mbition_inputfd_manager_v1
